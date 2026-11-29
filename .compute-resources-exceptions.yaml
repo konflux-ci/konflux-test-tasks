@@ -1,0 +1,59 @@
+# Pre-existing compute resource violations grandfathered in by PR #755.
+# Each task should be fixed individually in follow-up PRs, then removed
+# from this list.
+exceptions:
+  - path: task/clair-scan/0.1/clair-scan.yaml
+    steps:
+      - get-image-manifests
+      - get-vulnerabilities
+      - conftest-vulnerabilities
+  - path: task/clair-scan/0.2/clair-scan.yaml
+    steps:
+      - get-image-manifests
+      - get-vulnerabilities
+      - oci-attach-report
+      - conftest-vulnerabilities
+  - path: task/clamav-scan/0.1/clamav-scan.yaml
+    steps:
+      - extract-and-scan-image
+      - upload
+    sidecars:
+      - database
+  - path: task/clamav-scan/0.2/clamav-scan.yaml
+    steps:
+      - extract-and-scan-image
+      - upload
+  - path: task/deprecated-image-check/0.1/deprecated-image-check.yaml
+    steps:
+      - query-pyxis
+      - run-conftest
+  - path: task/deprecated-image-check/0.2/deprecated-image-check.yaml
+    steps:
+      - query-pyxis
+      - run-conftest
+  - path: task/deprecated-image-check/0.3/deprecated-image-check.yaml
+    steps:
+      - check-images
+  - path: task/deprecated-image-check/0.4/deprecated-image-check.yaml
+    steps:
+      - check-images
+  - path: task/fixed-rhsa-check/0.1/fixed-rhsa-check.yaml
+    steps:
+      - fixed-rhsa-check
+  - path: task/roxctl-scan/0.1/roxctl-scan.yaml
+    steps:
+      - exchange-service-account-token
+      - get-image-manifests
+      - rox-image-scan
+      - proccess-output
+      - oci-attach-report
+      - conftest-vulnerabilities
+  - path: task/roxctl-scan/0.2/roxctl-scan.yaml
+    steps:
+      - exchange-service-account-token
+      - get-image-manifests
+      - rox-image-scan
+      - proccess-output
+      - oci-attach-report
+      - conftest-vulnerabilities
+      - get-rhsas
