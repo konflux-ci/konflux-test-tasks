@@ -47,7 +47,7 @@ Some of the CI scripts and workflows in this repo come from the [task-repo-share
 - When updating container image digests in task definitions, CHANGELOG entries should reference the human-readable upstream software version (e.g., "Updated roxctl image to version 4.11.5"), not just the digest hash. This helps consumers understand what changed without looking up the digest.
 - Don't change whitespaces or newlines in the existing unrelated code and never add whitespaces or tabs to empty lines
 - Don't remove unrelated code and don't change files when/where modifications are not needed
-- Don't add trailing newlines at the end of file, last newline character is at the end of code
+- Every file must end with exactly one newline character (`\n`) after the last line of code — no extra blank lines at the end
 - Never use Tekton parameters as "$(params.*)" directly in the script, make Tekton env variable first in Tekton task definition and use env variable in the script
 - If a user hasn't specified otherwise, default script language is `bash`
 - Add the shebang of the script language to the script
