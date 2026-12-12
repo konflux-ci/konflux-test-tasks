@@ -99,7 +99,7 @@ spec:
         - --insecure-skip-tls-verify=$(INSECURE)
         - --token-file=/service-account-token/token
     - name: get-image-manifests
-      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
+      image: quay.io/konflux-ci/konflux-test:v1.5.14@sha256:1acef23484d59fcbfc5efd943c696fdf19cbc6232e534a12d63edfe37016fd89
       # the roxctl image neither has skopeo or jq installed. Hence, we create an extra step to get the image manifest digests
       computeResources:
         limits:
@@ -206,7 +206,7 @@ spec:
           scan_image "$IMAGE" "image-index"
         fi
     - name: proccess-output
-      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
+      image: quay.io/konflux-ci/konflux-test:v1.5.14@sha256:1acef23484d59fcbfc5efd943c696fdf19cbc6232e534a12d63edfe37016fd89
       computeResources:
         limits:
           memory: 128Mi
@@ -260,7 +260,7 @@ spec:
         echo "$images_processed" > images-processed.json
         cat /tekton/home/images-processed.json | tee $(results.IMAGES_PROCESSED.path)
     - name: oci-attach-report
-      image: quay.io/konflux-ci/task-runner:4.0.0@sha256:ab7440e1101af1ff0418e16badede2f1590664d3189099030bf3f782371bd9da
+      image: quay.io/konflux-ci/task-runner:4.1.0@sha256:bdcb5a1eef159c0d7553252f5b4f2214301ad47a84242db5a4120059a218bb11
       computeResources:
         limits:
           memory: 128Mi
@@ -333,7 +333,7 @@ spec:
         echo "${reports_json}" > reports.json
         cat /tekton/home/reports.json > "$(results.REPORTS.path)"
     - name: conftest-vulnerabilities
-      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
+      image: quay.io/konflux-ci/konflux-test:v1.5.14@sha256:1acef23484d59fcbfc5efd943c696fdf19cbc6232e534a12d63edfe37016fd89
       # per https://kubernetes.io/docs/concepts/containers/images/#imagepullpolicy-defaulting
       # the cluster will set imagePullPolicy to IfNotPresent
       computeResources:
