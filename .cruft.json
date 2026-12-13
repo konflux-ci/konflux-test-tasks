@@ -1,6 +1,6 @@
 {
   "template": "https://github.com/konflux-ci/task-repo-shared-ci",
-  "commit": "989082edd442d1e722c56b7aff91bd81064a2d14",
+  "commit": "8781327a7ce3663c0f50cec97126e61af2945cfc",
   "skip": [
     "hack/generate-readme.sh",
     ".github/workflows/check-task-readmes.yaml"
@@ -13,7 +13,7 @@
         "*"
       ],
       "_template": "https://github.com/konflux-ci/task-repo-shared-ci",
-      "_commit": "989082edd442d1e722c56b7aff91bd81064a2d14"
+      "_commit": "8781327a7ce3663c0f50cec97126e61af2945cfc"
     }
   },
   "directory": null
