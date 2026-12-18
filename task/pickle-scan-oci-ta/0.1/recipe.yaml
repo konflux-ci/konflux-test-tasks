@@ -29,7 +29,7 @@ additionalSteps:
   - at: 1
     name: fetch-extra-artifacts
     # Same pullspec as use-trusted-artifact (oras, select-oci-auth, retry, oras_opts.sh).
-    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:96f3a46c3c7e95bd9fec4bdefaf1199f4e548a4917736453b13dfbfe0252fc24
+    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:33f03a60ff741db8d0d5708941d060aa64a70d1cc857e04b44767f3b73a0f41c
     workingDir: /var/workdir
     env:
       - name: FETCH_EXTRA_ARTIFACTS
