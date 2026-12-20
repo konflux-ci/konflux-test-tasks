@@ -1,0 +1,42 @@
+# Pre-existing compute resource violations.
+# These tasks were created before the compute-resources check was introduced.
+# Each entry should be fixed and removed when the task is next updated.
+exceptions:
+  - path: task/clair-scan/0.1/clair-scan.yaml
+    steps:
+      - get-image-manifests
+      - get-vulnerabilities
+      - conftest-vulnerabilities
+  - path: task/clair-scan/0.2/clair-scan.yaml
+    steps:
+      - get-image-manifests
+      - get-vulnerabilities
+      - oci-attach-report
+      - conftest-vulnerabilities
+  - path: task/clamav-scan/0.1/clamav-scan.yaml
+    steps:
+      - extract-and-scan-image
+      - upload
+    sidecars:
+      - database
+  - path: task/clamav-scan/0.2/clamav-scan.yaml
+    steps:
+      - extract-and-scan-image
+      - upload
+  - path: task/deprecated-image-check/0.1/deprecated-image-check.yaml
+    steps:
+      - query-pyxis
+      - run-conftest
+  - path: task/deprecated-image-check/0.2/deprecated-image-check.yaml
+    steps:
+      - query-pyxis
+      - run-conftest
+  - path: task/deprecated-image-check/0.3/deprecated-image-check.yaml
+    steps:
+      - check-images
+  - path: task/deprecated-image-check/0.4/deprecated-image-check.yaml
+    steps:
+      - check-images
+  - path: task/fixed-rhsa-check/0.1/fixed-rhsa-check.yaml
+    steps:
+      - fixed-rhsa-check
