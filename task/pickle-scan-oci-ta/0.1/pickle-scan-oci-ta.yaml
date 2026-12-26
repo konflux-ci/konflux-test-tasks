@@ -72,7 +72,7 @@ spec:
         name: workdir
   steps:
     - name: use-trusted-artifact
-      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:96f3a46c3c7e95bd9fec4bdefaf1199f4e548a4917736453b13dfbfe0252fc24
+      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:8db56e6db2ff87390ad63a2b59eea76c7831f8b0830a99977d71e3b2bcd3b1c0
       args:
         - use
         - $(params.SOURCE_ARTIFACT)=/var/workdir/source
@@ -83,7 +83,7 @@ spec:
           cpu: 50m
           memory: 3Gi
     - name: fetch-extra-artifacts
-      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:96f3a46c3c7e95bd9fec4bdefaf1199f4e548a4917736453b13dfbfe0252fc24
+      image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:8db56e6db2ff87390ad63a2b59eea76c7831f8b0830a99977d71e3b2bcd3b1c0
       workingDir: /var/workdir
       env:
         - name: FETCH_EXTRA_ARTIFACTS
@@ -162,7 +162,7 @@ spec:
           cpu: 100m
           memory: 2Gi
     - name: pickle-scan
-      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
+      image: quay.io/konflux-ci/konflux-test:v1.5.14@sha256:1acef23484d59fcbfc5efd943c696fdf19cbc6232e534a12d63edfe37016fd89
       workingDir: /tekton/home
       env:
         - name: SOURCE_PATH
@@ -276,7 +276,7 @@ spec:
           cpu: 100m
           memory: 256Mi
     - name: evaluate-policy
-      image: quay.io/konflux-ci/konflux-test:v1.5.12@sha256:18652fc45eb5f3f474673bc0b9bcea1d3431dbb68d9a90ad2553668721f325f5
+      image: quay.io/konflux-ci/konflux-test:v1.5.14@sha256:1acef23484d59fcbfc5efd943c696fdf19cbc6232e534a12d63edfe37016fd89
       workingDir: /tekton/home
       env:
         - name: IMAGE_URL
