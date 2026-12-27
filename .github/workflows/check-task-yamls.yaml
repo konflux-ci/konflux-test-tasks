@@ -22,7 +22,7 @@ jobs:
           cluster_name: kind
 
       - name: Set up Tekton
-        uses: tektoncd/actions/setup-tektoncd@cd4768a594ec4a7af8ef72d73524a584cb564e34 # main
+        uses: tektoncd/actions/setup-tektoncd@aed363334a4b49326bd9d6bea95e7a9265bb3294 # main
         with:
           pipeline_version: v1.14.0
 
