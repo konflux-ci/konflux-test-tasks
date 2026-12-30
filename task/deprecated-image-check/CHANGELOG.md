@@ -2,6 +2,12 @@
 
 <!-- Format guidelines: https://keepachangelog.com/en/1.1.0/#how -->
 
+## 0.5.2
+
+### Added
+
+- Retry transient Red Hat Catalog failures (connection errors, HTTP 429, HTTP 5xx) up to 3 attempts with exponential backoff. HTTP 404 and other 4xx responses are not retried (STONEINTG-1970).
+
 ## 0.5.1
 
 ### Fixed
