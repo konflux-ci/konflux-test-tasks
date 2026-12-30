@@ -160,6 +160,33 @@ spec:
         echo "$BASE_IMAGES"
         echo ""
 
+        # BEGIN CATALOG RETRY
+        # Transient Catalog failures (connection errors, 429, 5xx) are retried up
+        # to 3 times with exponential backoff. 404 and other 4xx responses are
+        # final and must not be retried (STONEINTG-1970).
+        query_red_hat_catalog() {
+          local registry="$1" repository="$2" outfile="$3"
+          local url="https://catalog.redhat.com/api/containers/v1/repositories/registry/${registry}/repository/${repository}"
+          local http_code attempts=0 backoff
+          while true; do
+            attempts=$((attempts+1))
+            http_code=$(curl -s -o "${outfile}" -w '%{http_code}' "${url}") || http_code=000
+            if [[ "${http_code}" != "000" && "${http_code}" != "429" && ! "${http_code}" =~ ^5 ]]; then
+              echo "${http_code}"
+              return 0
+            fi
+            if [[ "${attempts}" -ge 3 ]]; then
+              echo "Red Hat Catalog still failing for ${registry}/${repository} after ${attempts} attempts (HTTP code: ${http_code})." >&2
+              echo "${http_code}"
+              return 1
+            fi
+            backoff=$((5 * 2 ** (attempts-1)))
+            echo "Transient Red Hat Catalog failure (HTTP code: ${http_code}) for ${registry}/${repository}, attempt ${attempts}/3. Retrying in ${backoff}s..." >&2
+            sleep "${backoff}"
+          done
+        }
+        # END CATALOG RETRY
+
         for BASE_IMAGE in ${BASE_IMAGES};
         do
           IFS=:'/' read -r IMAGE_REGISTRY IMAGE_REPOSITORY<<< "$BASE_IMAGE"
@@ -170,7 +197,7 @@ spec:
           export IMAGE_REPO_PATH="/tmp/${IMAGE_REPOSITORY}"
           mkdir -p "${IMAGE_REPO_PATH}"
           echo "Querying Red Hat Catalog for $BASE_IMAGE."
-          http_code=$(curl -s -o "${IMAGE_REPO_PATH}/repository_data.json" -w '%{http_code}' "https://catalog.redhat.com/api/containers/v1/repositories/registry/${IMAGE_REGISTRY_CATALOG}/repository/${IMAGE_REPOSITORY}")
+          http_code=$(query_red_hat_catalog "${IMAGE_REGISTRY_CATALOG}" "${IMAGE_REPOSITORY}" "${IMAGE_REPO_PATH}/repository_data.json") || true
 
           if [ "$http_code" == "200" ];
           then
